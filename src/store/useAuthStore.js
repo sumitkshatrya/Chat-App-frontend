@@ -8,9 +8,12 @@ const BASE_URL =
     ? "http://localhost:5001"
     : "https://chat-app-backend-tccn.onrender.com";
 
-
 export const useAuthStore = create((set, get) => ({
   authUser: null,
+
+  // Status & Presence
+  userStatus: "online",
+  presenceMap: {},
 
   // Flags
   isSigningUp: false,
@@ -20,7 +23,7 @@ export const useAuthStore = create((set, get) => ({
   onlineUsers: [],
   socket: null,
 
-  // ✅ Check auth
+  // Check auth status
   checkAuth: async () => {
     try {
       const res = await axiosInstance.get("/auth/check");
@@ -34,13 +37,13 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
-  // ✅ Signup
+  // Signup
   signup: async (data) => {
     set({ isSigningUp: true });
     try {
       const res = await axiosInstance.post("/auth/signup", data);
       set({ authUser: res.data.user });
-      toast.success("Account created successfully");
+      toast.success("Account created successfully!");
       get().connectSocket();
     } catch (error) {
       toast.error(error.response?.data?.message || "Signup failed");
@@ -49,13 +52,13 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
-  // ✅ Login
+  // Login
   login: async (data) => {
     set({ isLoggingIn: true });
     try {
       const res = await axiosInstance.post("/auth/login", data);
       set({ authUser: res.data.user });
-      toast.success("Logged in successfully");
+      toast.success("Logged in successfully!");
       get().connectSocket();
     } catch (error) {
       toast.error(error.response?.data?.message || "Login failed");
@@ -64,7 +67,7 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
-  // ✅ Logout
+  // Logout
   logout: async () => {
     try {
       await axiosInstance.post("/auth/logout");
@@ -76,29 +79,38 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
-  // ✅ Update Profile
+  // Update Profile & Preferences
   updateProfile: async (data) => {
     set({ isUpdatingProfile: true });
     try {
       const res = await axiosInstance.put("/auth/update-profile", data);
       set({ authUser: res.data });
-      toast.success("Profile updated successfully");
+      toast.success("Profile updated successfully!");
     } catch (error) {
-      console.log("error in update profile:", error);
-      toast.error(error.response.data.message);
+      console.error("Error in update profile:", error);
+      toast.error(error.response?.data?.message || "Failed to update profile");
     } finally {
       set({ isUpdatingProfile: false });
     }
   },
 
-  // ✅ Socket Connect
+  // Update Presence Status (online, away, dnd)
+  setPresenceStatus: (status) => {
+    set({ userStatus: status });
+    const socket = get().socket;
+    if (socket?.connected) {
+      socket.emit("presence:change", status);
+    }
+  },
+
+  // Socket Connect
   connectSocket: () => {
     const { authUser } = get();
     if (!authUser || get().socket?.connected) return;
 
     const socket = io(BASE_URL, {
       query: { userId: authUser._id },
-      transports: ["websocket"], // 🔥 force websocket, avoid polling
+      transports: ["websocket"],
     });
 
     set({ socket });
@@ -106,9 +118,13 @@ export const useAuthStore = create((set, get) => ({
     socket.on("getOnlineUsers", (userIds) => {
       set({ onlineUsers: userIds });
     });
+
+    socket.on("presence:update", (map) => {
+      set({ presenceMap: map });
+    });
   },
 
-  // ✅ Socket Disconnect
+  // Socket Disconnect
   disconnectSocket: () => {
     if (get().socket?.connected) get().socket.disconnect();
   },
