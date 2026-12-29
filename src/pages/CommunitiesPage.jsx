@@ -4,13 +4,12 @@ import { Button } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
 import { Modal } from "../components/ui/Modal";
 import { useCommunityStore } from "../store/useCommunityStore";
-import toast from "react-hot-toast";
 
 const CommunitiesPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("Technology");
+  const [category] = useState("Technology");
   const [activeChannel, setActiveChannel] = useState("general");
 
   const {

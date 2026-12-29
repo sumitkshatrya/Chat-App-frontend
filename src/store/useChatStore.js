@@ -41,7 +41,7 @@ export const useChatStore = create((set, get) => ({
     try {
       const res = await axiosInstance.get("/groups");
       set({ groups: res.data });
-    } catch (error) {
+    } catch {
       toast.error("Failed to load groups");
     } finally {
       set({ isGroupsLoading: false });
@@ -84,7 +84,7 @@ export const useChatStore = create((set, get) => ({
     try {
       const res = await axiosInstance.get(`/groups/${groupId}/messages`);
       set({ groupMessages: res.data });
-    } catch (error) {
+    } catch {
       toast.error("Failed to load group messages");
     } finally {
       set({ isGroupMessagesLoading: false });
@@ -103,7 +103,7 @@ export const useChatStore = create((set, get) => ({
         payload
       );
       set({ groupMessages: [...groupMessages, res.data], replyToMessage: null });
-    } catch (error) {
+    } catch {
       toast.error("Failed to send group message");
     }
   },
@@ -119,7 +119,7 @@ export const useChatStore = create((set, get) => ({
         messages: state.messages.map((m) => (m._id === messageId ? updatedMsg : m)),
         groupMessages: state.groupMessages.map((m) => (m._id === messageId ? updatedMsg : m)),
       }));
-    } catch (error) {
+    } catch {
       toast.error("Failed to react to message");
     }
   },
@@ -135,7 +135,7 @@ export const useChatStore = create((set, get) => ({
         groupMessages: state.groupMessages.map((m) => (m._id === messageId ? updatedMsg : m)),
       }));
       toast.success("Message edited");
-    } catch (error) {
+    } catch {
       toast.error("Failed to edit message");
     }
   },
@@ -151,7 +151,7 @@ export const useChatStore = create((set, get) => ({
         groupMessages: state.groupMessages.map((m) => (m._id === messageId ? updatedMsg : m)),
       }));
       toast.success("Message deleted");
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete message");
     }
   },
@@ -167,7 +167,7 @@ export const useChatStore = create((set, get) => ({
         groupMessages: state.groupMessages.map((m) => (m._id === messageId ? updatedMsg : m)),
       }));
       toast.success(updatedMsg.isPinned ? "Message pinned" : "Message unpinned");
-    } catch (error) {
+    } catch {
       toast.error("Failed to pin message");
     }
   },
@@ -183,7 +183,7 @@ export const useChatStore = create((set, get) => ({
         groupMessages: state.groupMessages.map((m) => (m._id === messageId ? updatedMsg : m)),
       }));
       toast.success("Saved messages updated");
-    } catch (error) {
+    } catch {
       toast.error("Failed to save message");
     }
   },
@@ -193,7 +193,7 @@ export const useChatStore = create((set, get) => ({
     try {
       const res = await axiosInstance.get("/auth/saved-messages");
       set({ savedMessages: res.data });
-    } catch (error) {
+    } catch {
       toast.error("Failed to load saved messages");
     }
   },
@@ -342,7 +342,7 @@ export const useChatStore = create((set, get) => ({
     try {
       const res = await axiosInstance.post("/ai/chat", { prompt, conversationContext });
       return res.data.reply;
-    } catch (error) {
+    } catch {
       toast.error("AI service error");
       return null;
     } finally {
@@ -355,7 +355,7 @@ export const useChatStore = create((set, get) => ({
     try {
       const res = await axiosInstance.post("/ai/summarize", { messages });
       return res.data.summary;
-    } catch (error) {
+    } catch {
       toast.error("Failed to summarize chat");
       return null;
     } finally {
@@ -368,7 +368,7 @@ export const useChatStore = create((set, get) => ({
     try {
       const res = await axiosInstance.post("/ai/rewrite", { text, tone });
       return res.data.rewritten;
-    } catch (error) {
+    } catch {
       toast.error("Failed to rewrite text");
       return null;
     } finally {
@@ -381,7 +381,7 @@ export const useChatStore = create((set, get) => ({
     try {
       const res = await axiosInstance.post("/ai/translate", { text, targetLanguage });
       return res.data.translation;
-    } catch (error) {
+    } catch {
       toast.error("Failed to translate text");
       return null;
     } finally {
@@ -394,7 +394,7 @@ export const useChatStore = create((set, get) => ({
     try {
       const res = await axiosInstance.post("/ai/extract-tasks", { messages });
       return res.data.tasks;
-    } catch (error) {
+    } catch {
       toast.error("Failed to extract tasks");
       return null;
     } finally {

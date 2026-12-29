@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import { ShieldCheck, Lock, Eye, Bell, UserX, Trash2 } from "lucide-react";
 import { Button } from "../components/ui/Button";
-import { useAuthStore } from "../store/useAuthStore";
 import toast from "react-hot-toast";
 
 const PrivacyCenter = () => {
-  const { authUser } = useAuthStore();
   const [whoCanMessage, setWhoCanMessage] = useState("everyone");
   const [whoCanFollow, setWhoCanFollow] = useState("everyone");
 

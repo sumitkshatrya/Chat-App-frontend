@@ -82,7 +82,7 @@ const ReelsPage = () => {
       const res = await axiosInstance.post(`/reels/${currentReel._id}/like`);
       const updated = res.data;
       setReels(reels.map((r) => (r._id === updated._id ? updated : r)));
-    } catch (e) {
+    } catch {
       toast.error("Failed to like reel");
     }
   };

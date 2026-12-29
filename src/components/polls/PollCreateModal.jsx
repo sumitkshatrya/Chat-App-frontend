@@ -10,7 +10,7 @@ export const PollCreateModal = ({ isOpen, onClose }) => {
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState(["", ""]);
   const [isCreating, setIsCreating] = useState(false);
-  const { selectedGroup, selectedUser } = useChatStore();
+  const { selectedGroup } = useChatStore();
 
   const handleAddOption = () => {
     if (options.length < 6) setOptions([...options, ""]);
@@ -47,7 +47,7 @@ export const PollCreateModal = ({ isOpen, onClose }) => {
       onClose();
       setQuestion("");
       setOptions(["", ""]);
-    } catch (error) {
+    } catch {
       toast.error("Failed to create poll");
     } finally {
       setIsCreating(false);

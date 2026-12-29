@@ -26,7 +26,7 @@ const CreatorStudioPage = () => {
       const res = await axiosInstance.post("/creator/generate-captions", { topic });
       setAiSuggestions(res.data.output);
       toast.success("AI captions generated!");
-    } catch (e) {
+    } catch {
       toast.error("AI generation failed");
     } finally {
       setIsGenerating(false);

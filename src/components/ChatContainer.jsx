@@ -39,7 +39,7 @@ const ChatContainer = () => {
     setReplyToMessage,
   } = useChatStore();
 
-  const { authUser, presenceMap } = useAuthStore();
+  const { authUser } = useAuthStore();
   const messageEndRef = useRef(null);
   const [editingMessageId, setEditingMessageId] = useState(null);
   const [editText, setEditText] = useState("");
@@ -86,7 +86,6 @@ const ChatContainer = () => {
     );
   }
 
-  const uPresence = presenceMap[selectedUser?._id] || (selectedUser?.status === "online" ? "online" : "offline");
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-slate-950">

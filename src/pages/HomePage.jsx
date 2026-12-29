@@ -31,7 +31,6 @@ const HomePage = () => {
     getGroups,
     getSavedMessages,
     setSelectedUser,
-    setSelectedGroup,
   } = useChatStore();
   const { authUser, onlineUsers } = useAuthStore();
   const navigate = useNavigate();

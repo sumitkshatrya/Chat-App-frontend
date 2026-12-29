@@ -118,7 +118,7 @@ const MessageInput = ({ isGroup = false }) => {
       recordingIntervalRef.current = setInterval(() => {
         setRecordingTimer((prev) => prev + 1);
       }, 1000);
-    } catch (err) {
+    } catch {
       toast.error("Microphone access permission denied");
     }
   };
@@ -172,7 +172,7 @@ const MessageInput = ({ isGroup = false }) => {
       setIsTyping(false);
       if (isGroup && selectedGroup) stopGroupTypingIndicator(selectedGroup._id);
       else if (selectedUser) stopTypingIndicator(selectedUser._id);
-    } catch (error) {
+    } catch {
       toast.error("Failed to send message");
     }
   };

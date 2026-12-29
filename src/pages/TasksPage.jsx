@@ -49,7 +49,7 @@ const TasksPage = () => {
       setIsCreateModalOpen(false);
       setTitle("");
       setDescription("");
-    } catch (error) {
+    } catch {
       toast.error("Failed to create task");
     }
   };
@@ -59,7 +59,7 @@ const TasksPage = () => {
     try {
       const res = await axiosInstance.put(`/tasks/${taskId}`, { status: nextStatus });
       setTasks(tasks.map((t) => (t._id === taskId ? res.data : t)));
-    } catch (error) {
+    } catch {
       toast.error("Failed to update task");
     }
   };
@@ -69,7 +69,7 @@ const TasksPage = () => {
       await axiosInstance.delete(`/tasks/${taskId}`);
       setTasks(tasks.filter((t) => t._id !== taskId));
       toast.success("Task deleted");
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete task");
     }
   };

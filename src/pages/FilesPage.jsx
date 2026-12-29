@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Folder, FileText, Image as ImageIcon, Volume2, Link as LinkIcon, Download, Search } from "lucide-react";
 import { useChatStore } from "../store/useChatStore";
 import { Button } from "../components/ui/Button";
 
 const FilesPage = () => {
-  const { messages, groupMessages, getSavedMessages } = useChatStore();
+  const { messages, groupMessages } = useChatStore();
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 

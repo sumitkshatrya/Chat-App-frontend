@@ -42,7 +42,7 @@ const EventsPage = () => {
       setDescription("");
       setIsModalOpen(false);
       fetchEvents();
-    } catch (e) {
+    } catch {
       toast.error("Failed to create event");
     }
   };
@@ -52,7 +52,9 @@ const EventsPage = () => {
       await axiosInstance.post(`/events/${eventId}/rsvp`, { status });
       toast.success(`RSVP updated to ${status}!`);
       fetchEvents();
-    } catch (e) {}
+    } catch {
+      toast.error("Could not update RSVP");
+    }
   };
 
   return (

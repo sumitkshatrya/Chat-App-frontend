@@ -13,7 +13,7 @@ const DiscoverPage = () => {
     communities: [],
     trendingHashtags: [],
   });
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const navigate = useNavigate();
 
   const fetchDiscover = async () => {
