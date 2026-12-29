@@ -12,7 +12,7 @@ export const StatusComposerModal = ({ isOpen, onClose, onCreated }) => {
   const [content, setContent] = useState("");
   const [caption, setCaption] = useState("");
   const [bgColor, setBgColor] = useState("#4f46e5");
-  const [privacy, setPrivacy] = useState("friends");
+  const [privacy] = useState("friends");
   const [isPosting, setIsPosting] = useState(false);
 
   const handleMediaUpload = (e) => {
@@ -49,7 +49,7 @@ export const StatusComposerModal = ({ isOpen, onClose, onCreated }) => {
       setContent("");
       setCaption("");
       if (onCreated) onCreated();
-    } catch (error) {
+    } catch {
       toast.error("Failed to post status");
     } finally {
       setIsPosting(false);

@@ -26,7 +26,7 @@ export const usePostStore = create((set, get) => ({
       set({ posts: [res.data, ...get().posts] });
       toast.success("Post published!");
       return res.data;
-    } catch (error) {
+    } catch {
       toast.error("Failed to publish post");
     } finally {
       set({ isCreatingPost: false });
@@ -39,7 +39,7 @@ export const usePostStore = create((set, get) => ({
       set({
         posts: get().posts.map((p) => (p._id === postId ? res.data : p)),
       });
-    } catch (error) {
+    } catch {
       toast.error("Failed to react to post");
     }
   },
@@ -49,7 +49,7 @@ export const usePostStore = create((set, get) => ({
       await axiosInstance.delete(`/posts/${postId}`);
       set({ posts: get().posts.filter((p) => p._id !== postId) });
       toast.success("Post deleted");
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete post");
     }
   },

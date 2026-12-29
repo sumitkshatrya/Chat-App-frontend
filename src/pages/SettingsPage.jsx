@@ -18,7 +18,6 @@ import { useThemeStore } from "../store/useThemeStore";
 import { Avatar } from "../components/ui/Avatar";
 import { Button } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
-import toast from "react-hot-toast";
 
 const DAISY_THEMES = [
   "dark",

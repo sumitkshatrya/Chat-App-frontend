@@ -19,7 +19,7 @@ export const PollCard = ({ poll }) => {
     try {
       const res = await axiosInstance.post(`/polls/${currentPoll._id}/vote`, { optionIndex });
       setCurrentPoll(res.data);
-    } catch (error) {
+    } catch {
       toast.error("Failed to submit vote");
     } finally {
       setIsVoting(false);

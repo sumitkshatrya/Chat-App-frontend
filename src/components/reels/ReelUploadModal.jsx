@@ -51,7 +51,7 @@ export const ReelUploadModal = ({ isOpen, onClose, onCreated }) => {
       setCaption("");
       setHashtags("");
       if (onCreated) onCreated();
-    } catch (error) {
+    } catch {
       toast.error("Failed to upload Reel");
     } finally {
       setIsUploading(false);

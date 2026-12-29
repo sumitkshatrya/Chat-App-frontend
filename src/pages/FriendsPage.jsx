@@ -15,7 +15,7 @@ const FriendsPage = () => {
     sentRequests: [],
     suggestions: [],
   });
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("all");
   const { setSelectedUser } = useChatStore();
   const navigate = useNavigate();
@@ -37,7 +37,7 @@ const FriendsPage = () => {
 
   const handleSendRequest = async (receiverId) => {
     try {
-      const res = await axiosInstance.post("/friends/request", { receiverId });
+      await axiosInstance.post("/friends/request", { receiverId });
       toast.success("Friend request sent!");
       fetchFriendData();
     } catch (error) {
@@ -50,7 +50,7 @@ const FriendsPage = () => {
       await axiosInstance.post(`/friends/request/${requestId}/respond`, { action });
       toast.success(action === "accept" ? "Request accepted!" : "Request declined");
       fetchFriendData();
-    } catch (error) {
+    } catch {
       toast.error("Failed to respond to request");
     }
   };

@@ -33,7 +33,7 @@ export const ReelCommentsDrawer = ({ isOpen, onClose, reelId }) => {
       const res = await axiosInstance.post(`/reels/${reelId}/comments`, { text: text.trim() });
       setComments([res.data, ...comments]);
       setText("");
-    } catch (e) {
+    } catch {
       toast.error("Failed to add comment");
     }
   };

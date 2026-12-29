@@ -30,7 +30,7 @@ const NotificationsPage = () => {
       await axiosInstance.patch("/notifications/read-all");
       setNotifications(notifications.map((n) => ({ ...n, isRead: true })));
       toast.success("All notifications marked as read");
-    } catch (error) {
+    } catch {
       toast.error("Failed to update notifications");
     }
   };

@@ -18,7 +18,6 @@ import {
   Grid,
 } from "lucide-react";
 import { useAuthStore } from "../store/useAuthStore";
-import { useChatStore } from "../store/useChatStore";
 import { Avatar } from "../components/ui/Avatar";
 import { Button } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
@@ -28,7 +27,6 @@ import toast from "react-hot-toast";
 
 const ProfilePage = () => {
   const { authUser, updateProfile } = useAuthStore();
-  const { setSelectedUser } = useChatStore();
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState("posts");

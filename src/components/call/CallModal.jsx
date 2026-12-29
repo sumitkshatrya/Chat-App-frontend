@@ -68,7 +68,9 @@ export const CallModal = ({ callData, onEndCall }) => {
         socket?.on("call:ice-candidate", async ({ candidate }) => {
           try {
             await pc.addIceCandidate(new RTCIceCandidate(candidate));
-          } catch (e) {}
+          } catch {
+            console.warn("Could not apply remote ICE candidate");
+          }
         });
 
         socket?.on("call:ended", () => {

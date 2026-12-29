@@ -50,7 +50,9 @@ export const StatusViewerModal = ({ isOpen, onClose, userStatusGroup, onDeleted 
     try {
       await axiosInstance.post(`/status/${currentStatus._id}/react`, { emoji });
       toast.success(`Reacted with ${emoji}`);
-    } catch (e) {}
+    } catch {
+      toast.error("Could not send reaction");
+    }
   };
 
   const handleDeleteStatus = async () => {
@@ -61,7 +63,7 @@ export const StatusViewerModal = ({ isOpen, onClose, userStatusGroup, onDeleted 
       toast.success("Status deleted");
       if (onDeleted) onDeleted();
       onClose();
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete status");
     } finally {
       setIsDeleting(false);
@@ -81,7 +83,7 @@ export const StatusViewerModal = ({ isOpen, onClose, userStatusGroup, onDeleted 
       setReplyText("");
       onClose();
       navigate("/");
-    } catch (e) {
+    } catch {
       toast.error("Failed to send reply");
     }
   };

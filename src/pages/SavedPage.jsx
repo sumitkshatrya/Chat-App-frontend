@@ -6,7 +6,7 @@ import { Avatar } from "../components/ui/Avatar";
 import { Button } from "../components/ui/Button";
 
 const SavedPage = () => {
-  const { savedMessages, getSavedMessages, toggleSaveMessage, setSelectedUser } = useChatStore();
+  const { savedMessages, getSavedMessages, toggleSaveMessage } = useChatStore();
 
   useEffect(() => {
     getSavedMessages();

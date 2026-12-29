@@ -26,7 +26,7 @@ const AdminPage = () => {
       await axiosInstance.put(`/moderation/reports/${reportId}`, { status });
       toast.success(`Report marked as ${status}`);
       setReports(reports.map((r) => (r._id === reportId ? { ...r, status } : r)));
-    } catch (e) {
+    } catch {
       toast.error("Failed to update report");
     }
   };

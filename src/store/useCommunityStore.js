@@ -31,7 +31,7 @@ export const useCommunityStore = create((set, get) => ({
       const res = await axiosInstance.post("/communities", data);
       set({ communities: [res.data, ...get().communities], activeCommunity: res.data });
       toast.success("Community created!");
-    } catch (error) {
+    } catch {
       toast.error("Failed to create community");
     }
   },
@@ -44,7 +44,7 @@ export const useCommunityStore = create((set, get) => ({
         activeCommunity: res.data,
       });
       toast.success("Joined community!");
-    } catch (error) {
+    } catch {
       toast.error("Failed to join community");
     }
   },

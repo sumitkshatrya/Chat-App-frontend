@@ -29,7 +29,9 @@ export const PostCard = ({ post }) => {
       try {
         const res = await axiosInstance.get(`/posts/${post._id}/comments`);
         setComments(res.data);
-      } catch (e) {}
+      } catch {
+        toast.error("Could not load comments");
+      }
     }
     setShowComments(!showComments);
   };
@@ -45,7 +47,7 @@ export const PostCard = ({ post }) => {
       setComments([res.data, ...comments]);
       setCommentInput("");
       toast.success("Comment added!");
-    } catch (e) {
+    } catch {
       toast.error("Failed to add comment");
     }
   };
